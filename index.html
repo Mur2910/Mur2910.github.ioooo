@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Dev: Git, Linux, Deploy e Internet</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    header {
+      background: #222;
+      color: #fff;
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+
+    nav {
+      background: #444;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #1abc9c;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #1abc9c;
+      border-bottom: 2px solid #1abc9c;
+      padding-bottom: 0.5rem;
+    }
+
+    code {
+      background: #eee;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #222;
+      color: #ccc;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Guia Dev: Git, Linux, Deploy e Internet</h1>
+    <p>Aprenda os fundamentos para desenvolver e publicar seus projetos na web</p>
+  </header>
+
+  <nav>
+    <a href="#git">Git</a>
+    <a href="#linux">Comandos Linux</a>
+    <a href="#deploy">Publicar Páginas</a>
+    <a href="#https">HTTPS</a>
+    <a href="#dns">DNS</a>
+  </nav>
+
+  <section id="git">
+    <h2>Git</h2>
+    <p>O <strong>Git</strong> é um sistema de controle de versão distribuído que permite acompanhar mudanças no código-fonte e colaborar com outros desenvolvedores.</p>
+    <h3>Comandos básicos:</h3>
+    <ul>
+      <li><code>git init</code> – inicia um repositório local</li>
+      <li><code>git add .</code> – adiciona arquivos à área de stage</li>
+      <li><code>git commit -m "mensagem"</code> – salva as alterações</li>
+      <li><code>git push origin main</code> – envia o código para o repositório remoto</li>
+      <li><code>git pull</code> – baixa alterações do repositório remoto</li>
+    </ul>
+  </section>
+
+  <section id="linux">
+    <h2>Comandos Linux</h2>
+    <p>O terminal Linux é uma ferramenta poderosa para gerenciar arquivos e sistemas. Alguns comandos úteis:</p>
+    <ul>
+      <li><code>ls</code> – lista arquivos</li>
+      <li><code>cd nome_da_pasta</code> – navega entre diretórios</li>
+      <li><code>mkdir nova_pasta</code> – cria uma nova pasta</li>
+      <li><code>rm -rf pasta</code> – remove pastas e arquivos</li>
+      <li><code>cp arquivo destino/</code> – copia arquivos</li>
+    </ul>
+  </section>
+
+  <section id="deploy">
+    <h2>Publicar Páginas Estáticas</h2>
+
+    <h3>GitHub Pages</h3>
+    <p>Permite hospedar sites diretamente do seu repositório.</p>
+    <ol>
+      <li>Crie um repositório no GitHub.</li>
+      <li>Adicione seu código e envie com <code>git push</code>.</li>
+      <li>No GitHub, vá em <em>Settings → Pages</em>.</li>
+      <li>Selecione a branch <code>main</code> e a pasta <code>/root</code>.</li>
+      <li>O site será publicado em <code>https://seuusuario.github.io/nomedorepositorio</code>.</li>
+    </ol>
+
+    <h3>Vercel</h3>
+    <p>Ideal para projetos com frameworks modernos (Next.js, React, etc.).</p>
+    <ol>
+      <li>Crie uma conta em <a href="https://vercel.com" target="_blank">vercel.com</a>.</li>
+      <li>Conecte seu repositório GitHub.</li>
+      <li>A Vercel faz o deploy automático a cada novo <code>git push</code>.</li>
+    </ol>
+
+    <h3>Netlify</h3>
+    <p>Outra plataforma fácil para hospedar sites estáticos.</p>
+    <ol>
+      <li>Crie uma conta em <a href="https://netlify.com" target="_blank">netlify.com</a>.</li>
+      <li>Conecte seu repositório ou envie a pasta do site.</li>
+      <li>Seu site estará disponível em minutos com HTTPS grátis.</li>
+    </ol>
+  </section>
+
+  <section id="https">
+    <h2>HTTPS</h2>
+    <p><strong>HTTPS</strong> (HyperText Transfer Protocol Secure) é a versão segura do HTTP. Ele criptografa os dados trocados entre o navegador e o servidor usando certificados SSL/TLS.</p>
+    <ul>
+      <li>Protege contra ataques de interceptação de dados.</li>
+      <li>É essencial para SEO e confiança do usuário.</li>
+      <li>Plataformas como Vercel, Netlify e GitHub Pages já fornecem HTTPS automaticamente.</li>
+    </ul>
+  </section>
+
+  <section id="dns">
+    <h2>DNS</h2>
+    <p>O <strong>DNS</strong> (Domain Name System) traduz nomes de domínio (como <code>meusite.com</code>) em endereços IP compreensíveis pelos servidores.</p>
+    <h3>Tipos comuns de registros:</h3>
+    <ul>
+      <li><code>A</code> – aponta para um endereço IPv4</li>
+      <li><code>AAAA</code> – aponta para IPv6</li>
+      <li><code>CNAME</code> – redireciona para outro domínio</li>
+      <li><code>MX</code> – define servidores de e-mail</li>
+    </ul>
+    <p>Ao usar Vercel, Netlify ou GitHub Pages, você pode adicionar um domínio personalizado configurando os registros DNS conforme as instruções de cada serviço.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Guia Dev – Criado para fins educativos.</p>
+  </footer>
+</body>
+</html>
